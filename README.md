@@ -8,8 +8,8 @@ dan ringkasan rumus.
 | Materi | Halaman | Isi |
 | --- | --- | --- |
 | Statistika Regresi | `/materi/regresi` | variabel x/y, kuadrat terkecil, contoh 2 soal, korelasi & R², batas prediksi |
-| Transformasi Fungsi | `/materi/transformasi-fungsi` | translasi, refleksi, dilatasi, gabungan, contoh 2 soal, domain baru |
-| Pencacahan & Peluang | `/materi/pencacahan-peluang` | aturan mencacah, permutasi, kombinasi, peluang majemuk, contoh 3 soal |
+| Transformasi Fungsi | `/materi/transformasi-fungsi` | translasi, refleksi, dilatasi, rotasi, gabungan, contoh 2 soal, domain baru |
+| Pencacahan & Peluang | `/materi/pencacahan-peluang` | aturan mencacah, permutasi, kombinasi (termasuk berulang), peluang majemuk & bersyarat, contoh 3 soal |
 
 Tanpa login, tanpa database, tanpa API. Semua halaman dirender statis, jadi bisa
 dibuka langsung lewat tautan di mode incognito.

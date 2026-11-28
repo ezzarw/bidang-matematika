@@ -131,7 +131,7 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap gap-x-7 gap-y-2 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
               <span>3 materi</span>
               <span>7 contoh soal</span>
-              <span>11 latihan</span>
+              <span>12 latihan</span>
               <span>100% gratis</span>
             </div>
           </div>

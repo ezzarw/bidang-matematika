@@ -31,8 +31,8 @@ const materials = [
     minutes: 14,
     tag: "Fungsi",
     summary:
-      "Menggeser, mencerminkan, dan meregangkan grafik lewat satu notasi: a·f(b(x − h)) + k.",
-    outcomes: ["Translasi & refleksi", "Dilatasi vertikal/horizontal", "Membaca domain baru"],
+      "Menggeser, mencerminkan, meregangkan, dan memutar grafik lewat satu notasi: a·f(b(x − h)) + k.",
+    outcomes: ["Translasi & refleksi", "Dilatasi & rotasi", "Membaca domain baru"],
     figure: <TransformFigure />,
   },
   {

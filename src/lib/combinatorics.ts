@@ -42,6 +42,13 @@ export function permutationsWithRepeats(
   return Math.round(factorial(total) / denominator);
 }
 
+/** C(n + r − 1, r) — kombinasi r objek dari n jenis, boleh berulang. */
+export function combinationsWithRepetition(n: number, r: number): number {
+  if (!Number.isInteger(n) || !Number.isInteger(r) || n <= 0 || r < 0) {
+    throw new Error("n harus bilangan bulat > 0 dan r bilangan bulat ≥ 0.");
+  }
+  return combinations(n + r - 1, r);
+}
 /** (n − 1)! — permutasi siklis. */
 export function circularPermutations(n: number): number {
   if (n <= 0) return 0;

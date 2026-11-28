@@ -4,6 +4,7 @@ import { linearRegression, predict, round } from "../src/lib/stats";
 import {
   circularPermutations,
   combinations,
+  combinationsWithRepetition,
   factorial,
   permutations,
   permutationsWithRepeats,
@@ -74,6 +75,10 @@ describe("counting rules", () => {
     assert.equal(permutationsWithRepeats(10, [3, 2, 2]), 151200);
   });
 
+  it("computes combinations with repetition", () => {
+    assert.equal(combinationsWithRepetition(3, 4), 15);
+    assert.equal(combinationsWithRepetition(5, 20), 10626);
+  });
   it("handles circular arrangements", () => {
     assert.equal(circularPermutations(5), 24);
     assert.equal(factorial(6), 720);

@@ -18,7 +18,7 @@ import { Tex } from "@/components/math/tex";
 export const metadata: Metadata = {
   title: "Transformasi Fungsi",
   description:
-    "Panduan transformasi fungsi: translasi, refleksi, dilatasi, dan gabungan y = a·f(b(x − h)) + k. Lengkap dengan contoh soal, tabel titik, dan grafik interaktif.",
+    "Panduan transformasi fungsi: translasi, refleksi, dilatasi, rotasi, dan gabungan y = a·f(b(x − h)) + k. Lengkap dengan contoh soal, tabel titik, dan grafik interaktif.",
 };
 
 const sections = [
@@ -26,6 +26,7 @@ const sections = [
   { id: "geser", label: "Menggeser grafik" },
   { id: "cermin", label: "Mencerminkan" },
   { id: "regang", label: "Meregangkan" },
+  { id: "putar", label: "Memutar grafik" },
   { id: "gabungan", label: "Gabungan & urutan" },
   { id: "contoh-1", label: "Contoh 1: parabola" },
   { id: "contoh-2", label: "Contoh 2: akar" },
@@ -41,7 +42,7 @@ export default function TransformasiPage() {
       number="02"
       kicker="Materi 02 · Fungsi"
       title="Transformasi Fungsi"
-      lead="Grafik tidak perlu digambar ulang dari nol setiap kali rumusnya berubah. Dengan memahami empat jenis transformasi, kamu bisa memindahkan dan membentuk ulang grafik hanya dari persamaannya."
+      lead="Grafik tidak perlu digambar ulang dari nol setiap kali rumusnya berubah. Dengan memahami lima jenis transformasi, kamu bisa memindahkan, memutar, dan membentuk ulang grafik hanya dari persamaannya."
       minutes={14}
       prerequisite="Notasi fungsi f(x)"
       sections={sections}
@@ -90,6 +91,7 @@ export default function TransformasiPage() {
             <>Geser naik/turun tanpa mengubah bentuk.</>,
             <>Cermin membalik grafik terhadap sumbu.</>,
             <>Regang membuat grafik lebih tinggi atau lebih sempit.</>,
+            <>Putar memindahkan titik mengelilingi titik asal.</>,
             <>Gabungan: kerjakan dalam urutan yang benar agar tidak tertukar.</>,
           ]}
         />
@@ -207,8 +209,61 @@ export default function TransformasiPage() {
       </Section>
 
       <Section
-        id="gabungan"
+        id="putar"
         index="05"
+        title="Memutar grafik (rotasi)"
+        intro="Rotasi memutar setiap titik mengelilingi titik asal. Hasilnya sering bukan lagi fungsi y = f(x), melainkan x = f(y)."
+      >
+        <p>
+          Rotasi ditentukan oleh titik pusat — di sini titik asal{" "}
+          <Tex>{String.raw`(0, 0)`}</Tex> — dan besar sudut. Arah berlawanan
+          jarum jam dihitung positif, searah jarum jam negatif.
+        </p>
+
+        <h3>Aturan titik</h3>
+        <DataTable
+          columns={["Rotasi", "Pemetaan titik"]}
+          rows={[
+            ["90° berlawanan jarum jam", "(x, y) → (−y, x)"],
+            ["90° searah jarum jam", "(x, y) → (y, −x)"],
+            ["180°", "(x, y) → (−x, −y)"],
+          ]}
+          highlightLast={false}
+        />
+        <p>
+          Untuk sudut sembarang <Tex>{String.raw`\alpha`}</Tex>, gunakan matriks
+          rotasi:
+        </p>
+        <Formula>
+          {String.raw`x' = x\cos\alpha - y\sin\alpha, \qquad y' = x\sin\alpha + y\cos\alpha`}
+        </Formula>
+
+        <h3>Contoh singkat</h3>
+        <p>
+          Garis <Tex>{String.raw`y = 2x + 1`}</Tex> diputar 90° berlawanan jarum
+          jam. Dari aturan titik, <Tex>{String.raw`x' = -y`}</Tex> dan{" "}
+          <Tex>{String.raw`y' = x`}</Tex>, sehingga{" "}
+          <Tex>{String.raw`x = y'`}</Tex> dan <Tex>{String.raw`y = -x'`}</Tex>.
+          Substitusi ke persamaan garis:
+        </p>
+        <Formula>
+          {String.raw`-x' = 2y' + 1 \;\Longrightarrow\; x = -2y - 1`}
+        </Formula>
+
+        <Callout kind="awas" title="Rotasi bukan bagian bentuk umum">
+          <p>
+            Karena <Tex>x</Tex> dan <Tex>y</Tex> bertukar peran, hasil rotasi
+            umumnya ditulis sebagai <Tex>{String.raw`x = g(y)`}</Tex> atau bentuk
+            implisit. Rotasi tidak bisa ditulis sebagai{" "}
+            <Tex>{String.raw`y = a\,f(b(x-h)) + k`}</Tex>. Untuk menggabungkannya
+            dengan transformasi lain, petakan titik-titiknya satu per satu.
+          </p>
+        </Callout>
+      </Section>
+
+      <Section
+        id="gabungan"
+        index="06"
         title="Gabungan: satu notasi untuk semuanya"
         intro="Semua transformasi di atas bisa ditulis dalam satu bentuk umum."
       >
@@ -222,6 +277,11 @@ export default function TransformasiPage() {
         <Formula>
           {String.raw`\left(\frac{x}{b} + h,\; ay + k\right)`}
         </Formula>
+        <p>
+          Bentuk ini mencakup geser, cermin, dan regang — tetapi tidak mencakup
+          rotasi. Kalau ada rotasi, petakan titik-titik kunci secara berurutan
+          dengan aturan pada bagian sebelumnya.
+        </p>
 
         <h3>Urutan yang aman</h3>
         <ol>
@@ -234,6 +294,11 @@ export default function TransformasiPage() {
             atau cermin), lalu <Tex>k</Tex> (geser).
           </li>
         </ol>
+        <p>
+          Vertikal dan horizontal boleh bertukar urutan — hasilnya sama. Yang
+          tidak boleh dibalik adalah dua transformasi searah: regang lalu geser
+          berbeda dengan geser lalu regang.
+        </p>
         <p>
           Cara lain yang lebih aman: langsung gunakan rumus pemetaan titik di
           atas untuk tiga atau empat titik kunci. Grafiknya bisa digambar dari
@@ -251,7 +316,7 @@ export default function TransformasiPage() {
 
       <Section
         id="contoh-1"
-        index="06"
+        index="07"
         title="Contoh 1: dari parabola dasar"
         intro="Petakan titik-titik kunci, lalu baca bentuk akhirnya."
       >
@@ -319,7 +384,7 @@ export default function TransformasiPage() {
 
       <Section
         id="contoh-2"
-        index="07"
+        index="08"
         title="Contoh 2: akar yang bergeser dan memampat"
         intro="Contoh dengan b di dalam kurung, sekaligus perubahan domain."
       >
@@ -402,14 +467,15 @@ export default function TransformasiPage() {
 
       <Section
         id="eksplorasi"
-        index="08"
+        index="09"
         title="Coba sendiri"
         intro="Ubah satu angka, lihat apa yang bergerak lebih dulu."
       >
         <p>
           Gunakan panel di bawah untuk menguji pemahamanmu. Coba geser{" "}
           <Tex>h</Tex> saja, lalu <Tex>k</Tex> saja, sebelum menggabungkan
-          keduanya.
+          keduanya. Panel ini belum memutar grafik; rotasi dihitung dengan aturan
+          titik pada bagian sebelumnya.
         </p>
         <Figure
           label="Laboratorium transformasi"
@@ -421,9 +487,9 @@ export default function TransformasiPage() {
 
       <Section
         id="salah"
-        index="09"
+        index="10"
         title="Kesalahan umum"
-        intro="Empat jebakan yang paling sering muncul di ulangan."
+        intro="Lima jebakan yang paling sering muncul di ulangan."
       >
         <h3>1. Arah geser horizontal terbalik</h3>
         <p>
@@ -449,6 +515,13 @@ export default function TransformasiPage() {
           Fungsi akar dan logaritma punya batas. Setelah transformasi, batas itu
           ikut bergeser. Selalu periksa isi akar atau isi logaritma.
         </p>
+        <h3>5. Arah rotasi tertukar</h3>
+        <p>
+          Berlawanan jarum jam berarti sudut positif:{" "}
+          <Tex>{String.raw`(x, y) \to (-y, x)`}</Tex>. Searah jarum jam berarti
+          negatif: <Tex>{String.raw`(x, y) \to (y, -x)`}</Tex>. Tulis arahnya
+          dulu sebelum menghitung.
+        </p>
 
         <Callout kind="tips" title="Kebiasaan 30 detik">
           <p>
@@ -461,7 +534,7 @@ export default function TransformasiPage() {
 
       <Section
         id="latihan"
-        index="10"
+        index="11"
         title="Latihan"
         intro="Kerjakan tanpa melihat jawaban dulu."
       >
@@ -530,13 +603,27 @@ export default function TransformasiPage() {
                 </p>
               ),
             },
+            {
+              question: (
+                <p>
+                  Titik <Tex>{String.raw`(4, 2)`}</Tex> diputar 90° berlawanan
+                  jarum jam terhadap titik asal. Di mana bayangannya?
+                </p>
+              ),
+              answer: (
+                <p>
+                  Gunakan <Tex>{String.raw`(x, y) \to (-y, x)`}</Tex>. Hasilnya{" "}
+                  <Tex>{String.raw`(-2, 4)`}</Tex>.
+                </p>
+              ),
+            },
           ]}
         />
       </Section>
 
       <Section
         id="ringkasan"
-        index="11"
+        index="12"
         title="Ringkasan"
         intro="Semua transformasi dalam satu halaman."
       >
@@ -548,6 +635,14 @@ export default function TransformasiPage() {
             { label: "Cermin sumbu y", formula: String.raw`y = f(-x)` },
             { label: "Regang vertikal", formula: String.raw`y = a\,f(x)` },
             { label: "Regang horizontal", formula: String.raw`y = f(bx)` },
+            {
+              label: "Rotasi 90° lawan jarum jam",
+              formula: String.raw`(x, y) \to (-y, x)`,
+            },
+            {
+              label: "Rotasi 180°",
+              formula: String.raw`(x, y) \to (-x, -y)`,
+            },
             {
               label: "Bentuk umum",
               formula: String.raw`y = a\,f(b(x-h)) + k`,
@@ -564,6 +659,7 @@ export default function TransformasiPage() {
             { term: "translasi", children: "Pergeseran grafik tanpa mengubah bentuk." },
             { term: "refleksi", children: "Pencerminan terhadap sumbu x atau sumbu y." },
             { term: "dilatasi", children: "Perenggangan atau pemampatan grafik." },
+            { term: "rotasi", children: "Perputaran titik mengelilingi pusat; sering mengubah fungsi menjadi x = g(y)." },
             { term: "titik kunci", children: "Titik acuan seperti puncak, titik sudut, atau titik awal." },
             { term: "domain", children: "Nilai x yang boleh dipakai; ikut berubah saat grafik digeser." },
           ]}

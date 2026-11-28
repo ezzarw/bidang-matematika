@@ -60,7 +60,9 @@ export default function PeluangPage() {
       >
         <p>
           Pencacahan adalah seni menghitung banyak kemungkinan tanpa mendaftar
-          satu per satu. Ada dua aturan yang menjadi fondasi semuanya.
+          satu per satu. Dalam buku Kurikulum Merdeka, fondasinya disebut{" "}
+          <strong>aturan pengisian tempat</strong>, yang berisi dua aturan
+          berikut.
         </p>
 
         <h3>Aturan perkalian — untuk tahapan yang terjadi bersamaan</h3>
@@ -170,6 +172,19 @@ export default function PeluangPage() {
         <p>
           Perhatikan hubungannya: <Tex>{String.raw`P(8,3) = C(8,3) \times 3!`}</Tex>.
           Setiap tim berisi 3 orang bisa disusun dalam 6 urutan jabatan.
+        </p>
+        <h3>Kombinasi dengan pengulangan</h3>
+        <p>
+          Terkadang objek yang sama boleh dipilih lebih dari sekali — misalnya
+          membeli 4 scoop es krim dari 3 rasa. Urutan tetap tidak diperhatikan,
+          tetapi pilihan boleh berulang. Banyak caranya:
+        </p>
+        <Formula>
+          {String.raw`C(n+r-1,\; r) = C(n+r-1,\; n-1)`}
+        </Formula>
+        <p>
+          Untuk 3 rasa dan 4 scoop:{" "}
+          <Tex>{String.raw`C(3+4-1,4) = C(6,4) = 15`}</Tex> kombinasi.
         </p>
 
         <Callout kind="intuisi" title="Cara memilih rumus dalam 5 detik">
@@ -333,6 +348,19 @@ export default function PeluangPage() {
         <Formula>
           {String.raw`P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \quad P(B) > 0`}
         </Formula>
+        <h3>Saling bebas bersyarat (kejadian berurutan)</h3>
+        <p>
+          Kalau dua kejadian terjadi berurutan dan peluang kejadian kedua
+          berubah setelah kejadian pertama, kalikan peluang pertama dengan
+          peluang bersyarat yang kedua:
+        </p>
+        <Formula>
+          {String.raw`P(A \cap B) = P(A) \times P(B \mid A)`}
+        </Formula>
+        <p>
+          Contoh: dua kartu hati diambil berurutan tanpa pengembalian. Peluangnya{" "}
+          <Tex>{String.raw`\tfrac{13}{52} \times \tfrac{12}{51} = \tfrac{1}{17}`}</Tex>.
+        </p>
 
         <Callout kind="awas" title="Saling lepas ≠ saling bebas">
           <p>
@@ -648,6 +676,10 @@ export default function PeluangPage() {
             { label: "Permutasi", formula: String.raw`P(n,r) = \frac{n!}{(n-r)!}` },
             { label: "Kombinasi", formula: String.raw`C(n,r) = \frac{n!}{r!(n-r)!}` },
             {
+              label: "Kombinasi berulang",
+              formula: String.raw`C(n+r-1,\; r)`,
+            },
+            {
               label: "Unsur sama",
               formula: String.raw`\frac{n!}{n_1!\,n_2!\cdots}`,
             },
@@ -669,12 +701,17 @@ export default function PeluangPage() {
               label: "Bersyarat",
               formula: String.raw`P(A \mid B) = \frac{P(A \cap B)}{P(B)}`,
             },
+            {
+              label: "Bebas bersyarat",
+              formula: String.raw`P(A \cap B) = P(A)\,P(B \mid A)`,
+            },
           ]}
         />
 
         <TermList
           items={[
             { term: "ruang sampel", children: "Himpunan semua hasil yang mungkin, dilambangkan S." },
+            { term: "kaidah pencacahan", children: "Aturan pengisian tempat untuk menghitung banyak susunan tanpa mendaftar." },
             { term: "kejadian", children: "Bagian dari ruang sampel yang kita perhatikan." },
             { term: "permutasi", children: "Susunan objek dengan urutan yang diperhatikan." },
             { term: "kombinasi", children: "Pemilihan objek tanpa memperhatikan urutan." },

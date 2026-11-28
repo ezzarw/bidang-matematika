@@ -16,7 +16,7 @@ dibuka langsung lewat tautan di mode incognito.
 
 ## Stack
 
-- **Next.js 16** (App Router, Turbopack, Cache Components) + **React 19**
+- **Next.js 16** (App Router, Turbopack) + **React 19**
 - **TypeScript** strict
 - **Tailwind CSS v4** + `@tailwindcss/typography`
 - **KaTeX** dirender di server — halaman materi tidak mengirim JavaScript untuk
@@ -34,6 +34,28 @@ npm start
 npm test        # unit test rumus & contoh soal (node:test via tsx)
 npm run lint
 ```
+
+## Deploy ke Cloudflare Workers
+
+Situs live di <https://bidang-matematika.aliezzar42.workers.dev>.
+
+Memakai `@opennextjs/cloudflare` + Wrangler. Konfigurasi ada di
+`wrangler.jsonc` dan `open-next.config.ts`.
+
+```bash
+npx wrangler login       # sekali saja
+npm run preview          # uji di runtime Workers (localhost:8787)
+npm run deploy           # build + deploy ke workers.dev
+```
+
+Untuk CI/CD lewat GitHub di dashboard Cloudflare Workers Builds:
+
+- Build command: `npx opennextjs-cloudflare build`
+- Deploy command: `npx wrangler deploy`
+- Node.js: 22 (set `NODE_VERSION=22` bila default dashboard lebih lama)
+
+Catatan: `cacheComponents` sengaja tidak dipakai karena belum sepenuhnya
+didukung runtime Workers; situs ini memang sepenuhnya statis.
 
 ## Struktur
 
@@ -60,9 +82,12 @@ src/
     topic-figures.tsx             ilustrasi SVG untuk kartu materi
   lib/
     stats.ts                      regresi kuadrat terkecil, prediksi
-    combinatorics.ts              faktorial, permutasi, kombinasi
+    combinatorics.ts              faktorial, permutasi, kombinasi (termasuk berulang)
     probability.ts               gabungan, komplemen, saling bebas
 tests/math.test.ts                verifikasi angka pada contoh & latihan
+wrangler.jsonc                    konfigurasi Worker + static assets
+open-next.config.ts               adapter OpenNext untuk Cloudflare
+public/_headers                   cache immutable untuk aset _next/static
 ```
 
 ## Konvensi konten
